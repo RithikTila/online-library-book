@@ -1,0 +1,536 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #f7f4ef;
+    color: #242424;
+    transition: 0.3s;
+}
+header {
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eee;
+}
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+}
+.logo span {
+    font-family: "Playfair Display", serif;
+}
+nav {
+    display: flex;
+    gap: 30px;
+}
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+}
+nav a:hover {
+    color: #a45d3b;
+}
+.theme-btn {
+    border: none;
+    background: #eee8df;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+.hero {
+    min-height: 520px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background:
+        radial-gradient(circle at 80% 20%, #e9d5c5, transparent 35%),
+        #f7f4ef;
+}
+.hero-content {
+    max-width: 650px;
+}
+.badge {
+    display: inline-block;
+    background: #ead9cb;
+    color: #804b32;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+}
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.05;
+    margin: 25px 0;
+}
+.hero h1 span {
+    color: #a45d3b;
+}
+.hero p {
+    font-size: 18px;
+    color: #666;
+    max-width: 550px;
+    line-height: 1.7;
+}
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 25px;
+    background: #242424;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.hero-btn:hover {
+    background: #a45d3b;
+    transform: translateY(-3px);
+}
+.hero-book {
+    width: 300px;
+    height: 360px;
+    background: linear-gradient(135deg, #a45d3b, #62351f);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 130px;
+    box-shadow: 25px 25px 50px rgba(0,0,0,0.2);
+    transform: rotate(5deg);
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 40px 8%;
+}
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0e3d8;
+    border-radius: 14px;
+    font-size: 25px;
+}
+.stat-card h2 {
+    font-size: 28px;
+}
+.stat-card p {
+    color: #777;
+}
+.library,
+.add-section {
+    padding: 80px 8%;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+.section-title span,
+.about span {
+    color: #a45d3b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.section-title h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    margin: 10px 0;
+}
+.section-title p {
+    color: #777;
+}
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+.search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 0 18px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+}
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 16px 0;
+    font-size: 15px;
+}
+select {
+    border: 1px solid #ddd;
+    padding: 0 18px;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+.filter-btn {
+    border: none;
+    padding: 0 20px;
+    border-radius: 12px;
+    background: #ead9cb;
+    cursor: pointer;
+    font-weight: 600;
+}
+.filter-btn.active {
+    background: #a45d3b;
+    color: white;
+}
+.book-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+.book-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+.book-cover {
+    height: 230px;
+    background: linear-gradient(135deg, #a45d3b, #6b3925);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+}
+.book-info {
+    padding: 20px;
+}
+.book-info h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+.author {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+.category {
+    display: inline-block;
+    background: #f0e3d8;
+    color: #8b5035;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.book-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+.read-btn {
+    border: none;
+    background: #242424;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.favorite {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+.delete-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+}
+.no-books {
+    text-align: center;
+    display: none;
+    padding: 50px;
+}
+.no-books div {
+    font-size: 60px;
+}
+.no-books h3 {
+    margin: 15px 0 5px;
+}
+.add-section {
+    background: #eee8df;
+}
+#bookForm {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.input-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+.input-group input,
+.input-group select {
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+}
+.input-group input:focus {
+    border-color: #a45d3b;
+}
+.add-btn {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #a45d3b;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.about {
+    padding: 80px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+.about h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+    margin: 15px 0;
+}
+.about p {
+    color: #666;
+    line-height: 1.8;
+}
+.about-card {
+    background: #242424;
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+}
+.about-card div {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+.about-card p {
+    color: #ccc;
+    margin-top: 10px;
+}
+footer {
+    padding: 35px 8%;
+    background: #1e1e1e;
+    color: white;
+    text-align: center;
+}
+footer p {
+    margin-top: 10px;
+    color: #aaa;
+    font-size: 13px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.modal-content {
+    background: white;
+    max-width: 450px;
+    width: 100%;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+}
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+}
+.modal-icon {
+    font-size: 90px;
+    margin-bottom: 15px;
+}
+.modal-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+}
+.modal-content > p {
+    color: #777;
+    margin: 10px 0;
+}
+.modal-description {
+    line-height: 1.6;
+    margin-top: 20px !important;
+}
+.borrow-btn {
+    margin-top: 20px;
+    padding: 13px 25px;
+    border: none;
+    background: #a45d3b;
+    color: white;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #242424;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 10px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 500;
+}
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+body.dark {
+    background: #151515;
+    color: #eee;
+}
+body.dark header,
+body.dark .stat-card,
+body.dark .book-card,
+body.dark #bookForm,
+body.dark .modal-content {
+    background: #222;
+    color: white;
+}
+body.dark nav a {
+    color: #eee;
+}
+body.dark .search-box,
+body.dark select {
+    background: #222;
+    color: white;
+    border-color: #444;
+}
+body.dark .search-box input,
+body.dark .input-group input {
+    background: #222;
+    color: white;
+}
+body.dark .hero {
+    background: #151515;
+}
+body.dark .hero p,
+body.dark .section-title p,
+body.dark .author,
+body.dark .about p {
+    color: #bbb;
+}
+body.dark .add-section {
+    background: #1b1b1b;
+}
+@media (max-width: 800px) {
+    nav {
+        display: none;
+    }
+    .hero {
+        text-align: center;
+        flex-direction: column;
+        gap: 50px;
+    }
+    .hero-book {
+        width: 220px;
+        height: 270px;
+        font-size: 90px;
+    }
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    .controls {
+        flex-direction: column;
+    }
+    .search-box {
+        min-height: 50px;
+    }
+    select,
+    .filter-btn {
+        height: 50px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .about {
+        grid-template-columns: 1fr;
+    }
+    .section-title h2,
+    .about h2 {
+        font-size: 34px;
+    }
+}
